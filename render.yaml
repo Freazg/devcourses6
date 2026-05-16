@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: devcourses-api
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3006
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 24h
+      - key: DB_DIALECT
+        value: mysql
+      - key: DB_HOST
+        sync: false      # вказати вручну (TiDB Cloud / Railway / PlanetScale)
+      - key: DB_PORT
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CACHE_TTL
+        value: 60
+      - key: RATE_LIMIT_MAX
+        value: 100
