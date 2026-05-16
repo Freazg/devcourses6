@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+.env
+.env.local
+*.log
+.DS_Store
+logs/
+*.sqlite
+*.sqlite3
+.nyc_output/
